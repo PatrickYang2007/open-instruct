@@ -19,6 +19,18 @@ class TestValidateChoice(unittest.TestCase):
             ("option_appears", "I choose red", ["red", "blue"], True),
             ("no_option_present", "I choose green", ["red", "blue"], False),
             ("exact_match", "red", ["red", "blue"], True),
+            ("string_slash_match", "yes", "yes/no/maybe", True),
+            ("string_slash_unrelated_sentence", "The sky is blue today.", "yes/no/maybe", False),
+            ("string_slash_unrelated_word", "Paris", "yes/no/maybe", False),
+            ("string_or_match", "I know", "I know or I don't know", True),
+            ("string_or_unrelated", "The sky is blue today.", "I know or I don't know", False),
+            ("string_comma_match", "a)", "a), b), c), d)", True),
+            ("string_comma_unrelated", "Paris", "a), b), c), d)", False),
+            ("string_comma_or_match", "D", "A, B, C, or D", True),
+            ("string_comma_or_unrelated", "E", "A, B, C, or D", False),
+            ("string_word_containing_or", "a", "actor", False),
+            ("string_empty", "yes", "", False),
+            ("string_delimiters_only", "yes", " / , ", False),
         ]
     )
     def test_validate_choice(self, _name, text, options, expected):
